@@ -49,7 +49,7 @@ header{position:fixed;top:6px;left:0;right:0;z-index:55;display:flex;align-items
   justify-content:space-between;padding:10px 16px;
   background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid rgba(255,255,255,.7)}
-.burger{width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(80,40,90,.14);
+.burger{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(80,40,90,.14);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:.3s}
 .brand{font-family:"Great Vibes",cursive;font-size:34px;line-height:1;color:#c2437b}
@@ -71,17 +71,20 @@ header{position:fixed;top:6px;left:0;right:0;z-index:55;display:flex;align-items
 .overlay{position:fixed;inset:0;background:rgba(50,25,60,.45);backdrop-filter:blur(3px);
   opacity:0;pointer-events:none;transition:.35s;z-index:70}
 .overlay.show{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);z-index:80;
+.drawer{position:fixed;top:12px;left:12px;bottom:12px;width:min(308px,86vw);z-index:80;
   background:linear-gradient(180deg,#fff8fb,#fff);display:none;
-  box-shadow:20px 0 60px rgba(60,30,80,.25);
-  padding:26px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  overflow-y:auto}
+  border:3px solid rgba(255,255,255,.95);
+  border-radius:40px 96px 96px 40px/40px 22% 22% 40px;
+  box-shadow:20px 0 60px rgba(60,30,80,.25),inset -14px 0 28px rgba(255,107,138,.10);
+  padding:30px 42px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 24px;
+  overflow-y:auto;scrollbar-width:none}
+.drawer::-webkit-scrollbar{display:none}
 .drawer.show{display:block;animation:drawerIn .45s cubic-bezier(.22,1,.36,1)}
 @keyframes drawerIn{from{transform:translateX(-105%)}to{transform:translateX(0)}}
 .drawer .d-name{font-family:"Great Vibes",cursive;font-size:46px;color:#c2437b;line-height:1.1}
 .drawer .d-sub{font-size:13px;color:var(--muted);font-weight:600;margin:2px 0 22px}
 .nav-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
-  padding:14px 16px;margin-bottom:8px;border-radius:16px;font-size:17px;font-weight:700;
+  padding:14px 18px;margin-bottom:9px;border-radius:999px;font-size:17px;font-weight:700;
   background:#fff;box-shadow:0 4px 14px rgba(80,40,90,.07);transition:.25s;min-height:54px}
 .nav-item .dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
 .nav-item .arrow{margin-left:auto;color:#c9b3cc;font-size:20px}
@@ -141,7 +144,8 @@ h2{font-size:clamp(38px,9vw,56px);font-weight:700}
   text-shadow:0 1px 3px rgba(255,255,255,.95),0 2px 16px rgba(255,255,255,.85)}
 .ff-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:0 auto}
 @media(min-width:640px){.ff-grid{grid-template-columns:repeat(3,1fr)}}
-.ff-tile{position:relative;border-radius:28px;padding:26px 10px 22px;color:#fff;width:100%;
+.ff-tile{position:relative;border-radius:120px 120px 44px 44px/96px 96px 44px 44px;
+  padding:34px 10px 26px;color:#fff;width:100%;
   background:linear-gradient(155deg,var(--c1),var(--c2));
   border:3px solid rgba(255,255,255,.95);
   box-shadow:0 20px 42px rgba(80,40,90,.24);
@@ -409,6 +413,110 @@ h2{font-size:clamp(38px,9vw,56px);font-weight:700}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
 .float-heart{position:fixed;bottom:-40px;z-index:65;pointer-events:none;animation:rise linear forwards}
 @keyframes rise{to{transform:translateY(-112vh) rotate(50deg);opacity:0}}
+/* Ek hi N — aur woh bhi box ki SHAPE me, andar bhare hue N nahi.
+   Sidebox ka poora outline ek bada curvy N hai: left khada hissa, beech me
+   upar-left se neeche-right jaati diagonal, right khada hissa. Upar aur neeche
+   ke khaali kone hi N ko pehchan dete hain.
+   Baaki boxon ki shape bhi wahi hai: upar-left aur neeche-right kone curvy,
+   upar-right aur neeche-left kone N ki diagonal ki line par kate hue, aur
+   beech me halki si diagonal roshni jo dono katav ko jodti hai. */
+:root{
+  --n-clip:polygon(38px 0,calc(100% - 46px) 0,100% 46px,
+    100% calc(100% - 38px),calc(100% - 5px) calc(100% - 19px),
+    calc(100% - 19px) calc(100% - 5px),calc(100% - 38px) 100%,
+    46px 100%,0 calc(100% - 46px),0 38px,5px 19px,19px 5px);
+  --n-clip-sm:polygon(28px 0,calc(100% - 34px) 0,100% 34px,
+    100% calc(100% - 28px),calc(100% - 4px) calc(100% - 14px),
+    calc(100% - 14px) calc(100% - 4px),calc(100% - 28px) 100%,
+    34px 100%,0 calc(100% - 34px),0 28px,4px 14px,14px 4px);
+}
+.rainbow{top:5px;left:30px;right:30px;height:5px;border-radius:999px;overflow:hidden}
+header{top:16px;left:12px;right:12px;border-radius:28px 12px 28px 12px;padding:8px 10px;
+  border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 34px rgba(80,40,90,.16)}
+main{padding-top:106px}
+.page{min-height:calc(100vh - 106px)}
+/* sidebox: rectangle nahi raha, uski shape hi N hai (neeche .drawer-shape) */
+.drawer{width:min(348px,94vw);background:none;border:none;border-radius:0;box-shadow:none;
+  padding:30px 26px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer.show{display:flex;flex-direction:column}
+.drawer-shape{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  filter:drop-shadow(16px 10px 26px rgba(60,30,80,.30))}
+.drawer #navList,.drawer .d-name,.drawer .d-sub,.drawer .d-foot{position:relative;z-index:1}
+.drawer .d-name{font-size:42px;max-width:160px}
+.drawer .d-sub{max-width:132px;font-size:12.5px;line-height:1.5;margin-bottom:20px}
+.d-heart{position:absolute;top:30px;right:32px;z-index:1;width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#ff8fab,#c2437b);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:26px;box-shadow:0 10px 24px rgba(160,50,90,.35)}
+.nav-item{border-radius:26px 10px 26px 10px;min-height:52px;padding:13px 18px;margin-bottom:8px}
+.drawer .d-foot{margin-top:auto;padding-top:24px;display:flex;align-items:flex-end;
+  justify-content:space-between;gap:14px;text-align:left}
+.drawer .d-foot-text{max-width:138px}
+.drawer #navList{margin:auto 0}
+.drawer .d-date{font-family:"Great Vibes",cursive;font-size:27px;font-weight:400;
+  color:#c2437b;line-height:1;white-space:nowrap;padding:0 4px 2px 0}
+.hero-photo{border-radius:74px 22px 74px 22px}
+.btn,.next-btn,.date-pill,.day-clock,.ff-word,.face .tap-pill{border-radius:999px}
+/* full-form tiles: shape N wali, diagonal chamak bhi N ki disha me */
+.ff-tile{border-radius:0;clip-path:var(--n-clip-sm);box-shadow:none;padding:28px 10px 24px;
+  filter:drop-shadow(0 16px 20px rgba(80,40,90,.28));
+  background:linear-gradient(55deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%),
+             linear-gradient(155deg,var(--c1),var(--c2))}
+.ff-tile.tapped::after{top:14px;left:16px;right:auto}
+/* safed card: kone diagonal par kate hue, beech me halki diagonal roshni */
+.ff-msg,.gift-msg,.generator,.meter,.love-card,.set-card,.tcard,.letter-paper{
+  border-radius:0;clip-path:var(--n-clip);box-shadow:none;position:relative;overflow:hidden;
+  filter:drop-shadow(0 16px 22px rgba(80,40,90,.20))}
+.ff-msg,.gift-msg,.generator,.meter,.love-card,.set-card{
+  background:linear-gradient(45deg,transparent 40%,rgba(255,107,138,.13) 50%,transparent 60%),
+             linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92))}
+.tcard{background:linear-gradient(45deg,transparent 40%,rgba(194,67,123,.08) 50%,transparent 60%),
+             linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.90))}
+.ph{border-radius:0;clip-path:var(--n-clip-sm);box-shadow:none;
+  filter:drop-shadow(0 16px 20px rgba(80,40,90,.22))}
+.ph img{border-radius:34px 10px 34px 10px}
+.lightbox img{border-radius:48px 16px 48px 16px}
+.flip:focus-visible{border-radius:52px 18px 52px 18px}
+.face{border-radius:52px 18px 52px 18px}
+.face.front::after{border-radius:49px 15px 49px 15px}
+.cake-art{border-radius:52px 18px 52px 18px}
+.gift .box{border-radius:18px 18px 22px 22px}
+.gift .lid{border-radius:20px}
+.candle .stick{border-radius:999px}
+.tier{border-radius:20px}
+.tier::before{border-radius:20px 20px 50% 50%}
+.envelope{border-radius:38px 14px 38px 14px}
+.envelope::before{border-radius:38px 14px 38px 14px}
+.env-flap{border-radius:38px 14px 0 0}
+.set-row .s-ico{border-radius:18px 8px 18px 8px}
+.switch{border-radius:999px}
+.love-track,.love-fill,.mbar,.mbar i{border-radius:999px}
+
+/* Safed box hata diye — ab har box apne peeche wale rang me ghula hua hai.
+   N wale sidebox ke menu box apne page ke rang ki halki parat hain, aur
+   baaki N-shape card halke sheeshe jaise hain: peeche ki photo aur page ka
+   rang andar dikhta hai, isliye kuch bhi alag safed dabba nahi lagta. */
+.nav-item{background:color-mix(in srgb,currentColor 13%,transparent);box-shadow:none;
+  border:1.5px solid color-mix(in srgb,currentColor 30%,transparent)}
+.nav-item.active{background:color-mix(in srgb,currentColor 26%,transparent)}
+.ff-msg,.gift-msg,.generator,.meter,.love-card,.set-card,.tcard{
+  background:linear-gradient(45deg,transparent 40%,rgba(255,107,138,.14) 50%,transparent 60%),
+             linear-gradient(160deg,rgba(255,243,238,.66),rgba(255,232,240,.58));
+  backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+.generator{border-color:rgba(255,255,255,.45)}
+.letter-paper{background-color:rgba(255,249,238,.74);
+  backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.ph{background:rgba(255,246,236,.52);
+  backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2)}
+.face{border-color:rgba(255,255,255,.5)}
+.face.back{background:rgba(238,252,242,.82);
+  backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.ff-tile{border-color:rgba(255,255,255,.5)}
+.ff-tile .ff-word,.face.front .tap-pill{background:rgba(255,252,248,.88)}
+.btn-white,.next-btn,.date-pill,.day-clock,.burger,.music-btn{
+  background:rgba(255,248,243,.68);
+  backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+.hero-photo,.cake-art{border-color:rgba(255,255,255,.55)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -429,10 +537,37 @@ h2{font-size:clamp(38px,9vw,56px);font-weight:700}
 
 <div class="overlay" id="overlay"></div>
 <nav class="drawer" id="drawer" aria-label="Website menu">
+  <!-- sidebox ki shape hi ek bada curvy N hai: left khada hissa (naam),
+       beech me diagonal, right khada hissa (dil). Andar N nahi bhare. -->
+  <svg class="drawer-shape" viewBox="-3 -3 346 686" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="drawerFill" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe9ee"/><stop offset=".55" stop-color="#fff0e2"/>
+        <stop offset="1" stop-color="#f2e3f7"/>
+      </linearGradient>
+      <linearGradient id="drawerEdge" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff6b6b"/><stop offset=".2" stop-color="#ff9f43"/>
+        <stop offset=".4" stop-color="#e9b949"/><stop offset=".6" stop-color="#2fbf71"/>
+        <stop offset=".8" stop-color="#4d96ff"/><stop offset="1" stop-color="#b983ff"/>
+      </linearGradient>
+      <linearGradient id="drawerDiag" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ff6b8a" stop-opacity="0"/>
+        <stop offset=".3" stop-color="#ff6b8a" stop-opacity=".45"/>
+        <stop offset=".7" stop-color="#9b59c9" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#9b59c9" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M30 0H150Q165 0 165 16L225 430V16Q225 0 241 0H310Q340 0 340 30V650Q340 680 310 680H241Q225 680 225 664L165 250V664Q165 680 149 680H30Q0 680 0 650V30Q0 0 30 0Z"
+      fill="url(#drawerFill)"/>
+    <path d="M165 16L225 430V664L165 250Z" fill="url(#drawerDiag)"/>
+    <path d="M30 0H150Q165 0 165 16L225 430V16Q225 0 241 0H310Q340 0 340 30V650Q340 680 310 680H241Q225 680 225 664L165 250V664Q165 680 149 680H30Q0 680 0 650V30Q0 0 30 0Z"
+      fill="none" stroke="url(#drawerEdge)" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="d-heart" aria-hidden="true">♥</div>
   <div class="d-name rainbow-name" aria-label="Nikita"><span aria-hidden="true">N</span><span aria-hidden="true">i</span><span aria-hidden="true">k</span><span aria-hidden="true">i</span><span aria-hidden="true">t</span><span aria-hidden="true">a</span></div>
   <p class="d-sub">Babu ke liye · 7 pages, 7 rainbow colours</p>
   <div id="navList"></div>
-  <p class="d-foot">Har page ek naya rang,<br>har rang sirf <b>tumhari tareef</b> ke liye.</p>
+  <p class="d-foot"><span class="d-foot-text">Har page ek naya rang, har rang sirf <b>tumhari tareef</b> ke liye.</span><span class="d-date">27 Dec</span></p>
 </nav>
 
 <main id="main">
