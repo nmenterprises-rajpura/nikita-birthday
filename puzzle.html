@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="prefetch" href="https://nmenterprises-rajpura.github.io/nikita-birthday/">
 <title>Babu, Manish ko Nikita tak pahunchao 💖</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -49,6 +50,30 @@
   .linktext{font-size:13px;word-break:break-all;opacity:.95}
   .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:9;pointer-events:none;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+
+  /* jeetne par animation, phir seedha main website */
+  #reveal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#ff5f6d,#ffc371 30%,#f9f871 52%,#7bed9f 72%,#70a1ff);
+    padding:24px;overflow:hidden}
+  #reveal.show{display:flex}
+  .win-card{max-width:400px;animation:winPop .7s cubic-bezier(.22,1,.36,1)}
+  @keyframes winPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .win-couple{font-size:74px;line-height:1.15}
+  .win-couple .boy{display:inline-block;animation:boyIn 1.1s ease both}
+  .win-couple .girl{display:inline-block;animation:girlIn 1.1s ease both}
+  .win-couple .bigheart{display:inline-block;font-size:52px;animation:beat .7s ease-in-out infinite alternate}
+  @keyframes boyIn{from{transform:translateX(-90px)}to{transform:none}}
+  @keyframes girlIn{from{transform:translateX(90px)}to{transform:none}}
+  @keyframes beat{from{transform:scale(1)}to{transform:scale(1.28)}}
+  .win-cake{font-size:64px;animation:cakeBounce 1s ease-in-out infinite alternate}
+  @keyframes cakeBounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
+  .win-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.45);overflow:hidden;margin:20px auto 10px;max-width:300px}
+  .win-bar i{display:block;height:100%;width:0;border-radius:999px;background:#d6336c;animation:winFill 3.4s linear forwards}
+  @keyframes winFill{to{width:100%}}
+  .fallback{display:inline-block;margin-top:14px;color:#fff;font-weight:800;font-size:15px;
+    text-decoration:underline;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .float-h{position:fixed;bottom:-40px;z-index:51;pointer-events:none;animation:riseH linear forwards}
+  @keyframes riseH{to{transform:translateY(-112vh) rotate(40deg);opacity:0}}
 </style>
 </head>
 <body>
@@ -64,16 +89,16 @@
     </div>
   </div>
 
-  <div id="reveal">
-    <h2>Mil gaye! 🎉💖</h2>
-    <p>Manish Nikita tak pahunch gaya!<br>
-    Shaadi ke baad tumhare pehle birthday par tumhare liye ek chhoti si website banayi hai — isme sirf tumhari tareef hai 💖</p>
-    <a class="qrbox" href="https://nmenterprises-rajpura.github.io/nikita-birthday/" aria-label="Nikita ki website kholo">
-      <img alt="QR code — Nikita ki birthday website" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAAOCklEQVR4nO3dwW0kyQFEUVGgC2uVTrJ0T7JKRvR6MIMEmdPxWe+diUZ2dbE+6hQfr9frXwDAtn+/+wAAwO8JNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABHy++wBf9b+//vvuI/wo//n/30d/v3b9185/ep41a9fn9Dxrn39q7f+rrv7/6A0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAvJ72Kfqe6in1vZ01/aD1/azT62d5/bvW/+9bvN8+9m8YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0DA4/awT63tra7t3a6d59Tt/ew19fPfdntve+36e761eMMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAHvYfMntPeC1vd5Ta+ev7zevcX34k7xhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIA9bL5kbQ/49t727X3rtet5am1v+/bnr31ffjZv2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABBgD/s37Nd+r9t70mv7xLe/72318/Nrnm8t3rABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEg4HF72PZ9v9ft/en659+2dv616792fW7zfPvZvGEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAQH4Pu75f+zRr+8T1++f2PvTTuD9Z5g0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAvJ72Lf3a2/vB6+d59Ta+dd+r9vW7ofb1v7f185z+/5c+76n1v5/T3nDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8Hvapp+3LnrJH+73Wvm/9/jn1tPu5/jxZ289e4w0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAj5er9e7z/AlT9tDvW1tH/fU7T3dtc8/tXaeNfX7Ye15uHb++v3sDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwAC8nvYt63ty55a2+s9tbaP6354L/fb91p7Pqw9f9Z4wwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCAz3cf4Ktu76fW93fXPr++X7t2P9gb/tlu/75re+f8mjdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPh4vV7vPsMfZQ+4Ze33qp9nTf3/q34/3N7bvq1+/5zyhg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABn+8+wLq1vdtTa/u1t93+vmt7xret7SXXf99Ta9dz7fo8jTdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPh4vV7vPsOP8rS93jVr1//23vDTPv/U2nn4Nc+3X/OGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGf7z7AV63t6d7ec33aXu/a9b/tab/vbbf3vE+tPa/qe+dP4w0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAvJ72Lf3Wdf2dE+t7dfa6/1ea9dzzdPuh9vW7p+189zmDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPl6v17vP8EfV91PX9nqftje8tu97am0/e+1+qP++t639vmvP59u8YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0DA4/awTz1tz3Vt/7h+fU6t7Q2vedr1WdvnXjvPqbXnySlv2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABBgD/vN7PV+L3vev7Z2fW5bu/51a7/vqfr94A0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAvJ72Lf3Wev7qbxX/f582v7x2t55/Tyn6r/Xbd6wASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIODz3Qf4qrX919t7rretnb9+ntufX/++9T1j1/97rT0P13jDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8Hvap23urT9vHXbO2J73m9vU5/fy1+3ntPGvPk7XrubaPfps3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAj4eL1e7z7Dl6zts56q7zGv7QefWtsDXrsf1n7f+vWsqz8/185/yhs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABOT3sHmvtb3qU2t7uq7n91rbw17bY67fb0/jDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPt99gK9a27ute9p+7en3XdsPPj3P2v/L2nnWrO2LP+35sMYbNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97BPPW3Ptb43vLYHfOr2vvXa973t9vVZ+39Z+33Xrs+ptet5yhs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABDxuD/vU2v7r2p6rvefvdfv7ru1Jr33f29bOc6q+L17nDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwAC7GHzJWt7t/Xz1Pe/1/azb98Pa7/X2v32tL3z27xhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIA9bKY9be92zdq+8qm1/exTa+dZs3a/3eYNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALsYf/G0/ZWT9Wvz+294foec/33va1+/6yd/1R9r/2UN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAI+Hi9Xu8+w5es7QfX3d7fXfv8U/Xva/+49fmn6t+3vld9mzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACMjvYQPAE3jDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgIB/AILn4lKnMrSIAAAAAElFTkSuQmCC">
-    </a>
-    <div class="row"><button id="replay-song" type="button">🎵 Happy Birthday phir sunao</button></div>
-    <a class="go" href="https://nmenterprises-rajpura.github.io/nikita-birthday/">Tap karo — tumhari website 💖</a>
-    <div class="linktext">https://nmenterprises-rajpura.github.io/nikita-birthday/</div>
+  <div id="reveal" role="status" aria-live="polite">
+    <div class="win-card">
+      <div class="win-couple"><span class="boy">👦</span><span class="bigheart">💖</span><span class="girl">👧</span></div>
+      <div class="win-cake">🎂</div>
+      <h2>Mil gaye! 🎉💖</h2>
+      <p>Happy Birthday, Babu!<br>Shaadi ke baad tumhare pehle birthday par tumhare liye ek chhoti si website banayi hai — isme sirf tumhari tareef hai 💖</p>
+      <div class="win-bar"><i></i></div>
+      <p style="margin:0">Tumhari website khul rahi hai…</p>
+      <a class="fallback" href="https://nmenterprises-rajpura.github.io/nikita-birthday/">Agar website na khule to yahan tap karo 💖</a>
+    </div>
   </div>
 </div>
 
@@ -310,21 +335,33 @@
     won=true;dragging=false;
     if(timerId)clearInterval(timerId);
     if(t0)timerEl.textContent="⏱ "+fmt(Date.now()-t0);
+    playHappyBirthday();
     var colors=["#ff5f6d","#ffc371","#f9f871","#7bed9f","#70a1ff","#e599f7"];
-    for(var i=0;i<70;i++){
+    for(var i=0;i<90;i++){
       var c=document.createElement("div");c.className="confetti";
       c.style.left=(Math.random()*100)+"vw";
       c.style.background=colors[i%colors.length];
       c.style.animationDuration=(2.2+Math.random()*2)+"s";
-      c.style.animationDelay=(Math.random()*0.5)+"s";
+      c.style.animationDelay=(Math.random()*0.6)+"s";
       document.body.appendChild(c);
+    }
+    for(var j=0;j<26;j++){
+      var h=document.createElement("div");h.className="float-h";h.textContent="♥";
+      h.style.left=(2+Math.random()*94)+"vw";
+      h.style.fontSize=(18+Math.random()*30)+"px";
+      h.style.color=colors[j%colors.length];
+      h.style.animationDuration=(2.6+Math.random()*1.6)+"s";
+      h.style.animationDelay=(Math.random()*0.8)+"s";
+      document.body.appendChild(h);
     }
     setTimeout(function(){
       document.getElementById("game").style.display="none";
-      document.getElementById("reveal").style.display="block";
+      document.getElementById("reveal").classList.add("show");
       window.scrollTo(0,0);
-      playHappyBirthday(); // reveal ke saath Happy Birthday dhun
-    },650);
+    },500);
+    setTimeout(function(){
+      window.location.href="https://nmenterprises-rajpura.github.io/nikita-birthday/";
+    },3900);
   }
 })();
 </script>
