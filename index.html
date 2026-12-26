@@ -127,6 +127,41 @@ h2{font-size:clamp(38px,9vw,56px);font-weight:700}
 .btn-pink{background:linear-gradient(135deg,#ff6b8a,#c2437b);color:#fff}
 .btn-white{background:#fff;color:var(--ink)}
 
+/* love meter + day counter */
+.love-zone{margin-top:56px;text-align:center}
+.love-zone h3{font-family:"Cormorant Garamond",serif;font-size:34px;margin:0 0 6px;
+  text-shadow:0 1px 3px rgba(255,255,255,.95),0 2px 16px rgba(255,255,255,.85)}
+.love-zone>p{color:var(--muted);font-weight:600;margin:0 0 26px;
+  text-shadow:0 1px 3px rgba(255,255,255,.95),0 2px 16px rgba(255,255,255,.85)}
+.love-grid{display:grid;grid-template-columns:1fr;gap:18px;text-align:left}
+@media(min-width:700px){.love-grid{grid-template-columns:1fr 1fr}}
+.love-card{background:var(--card);border-radius:26px;padding:28px 26px;box-shadow:var(--shadow)}
+.love-card .script{font-size:38px;display:block;text-align:center;line-height:1.15}
+.love-names{text-align:center;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:700;margin-top:6px}
+.love-names .heart{color:#ff5d7e}
+.love-track{position:relative;height:22px;background:#f6dfe8;border-radius:99px;margin:26px 8px 16px;
+  box-shadow:inset 0 2px 6px rgba(160,50,90,.18)}
+.love-fill{height:100%;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,#ff6b6b,#ff9f43,#ffd93d,#6bcb77,#4d96ff,#b983ff)}
+.love-heart{position:absolute;top:50%;left:100%;width:40px;height:40px;border-radius:50%;
+  background:#fff;color:#e14e7e;display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 8px 20px rgba(160,50,90,.35);transform:translate(-50%,-50%);
+  animation:heartBeat 1.25s ease-in-out infinite}
+@keyframes heartBeat{0%,100%{transform:translate(-50%,-50%) scale(1)}
+  30%{transform:translate(-50%,-50%) scale(1.16)}55%{transform:translate(-50%,-50%) scale(1.04)}}
+.love-pct{text-align:center;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700;
+  color:#c2437b;line-height:1.2;min-height:42px}
+.love-note{text-align:center;color:#5b4760;font-weight:500;line-height:1.6;margin:8px 0 0}
+.love-actions{text-align:center;margin-top:18px}
+.day-big{text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;line-height:1;
+  font-size:clamp(68px,17vw,92px);color:#8b4fc4;margin-top:8px}
+.day-big small{font-size:.34em;color:#c2437b;font-style:italic}
+.day-since{text-align:center;font-weight:700;color:#5b4760;margin-top:8px;line-height:1.6}
+.day-clock{text-align:center;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.06em;
+  background:#fff;border-radius:999px;padding:11px 18px;margin:18px auto 0;width:fit-content;max-width:100%;
+  box-shadow:0 8px 20px rgba(80,40,90,.14);color:#6c63ce}
+.music-pill{margin-top:24px}
+
 /* gift */
 .gift-zone{text-align:center;margin-top:52px}
 .gift-zone h3{font-family:"Cormorant Garamond",serif;font-size:32px;margin:0 0 6px}
@@ -351,7 +386,7 @@ h2{font-size:clamp(38px,9vw,56px);font-weight:700}
 <header>
   <button class="burger" id="burger" aria-label="Menu kholo"><span></span><span></span><span></span></button>
   <div class="brand">Nikita<small>Happy Birthday</small></div>
-  <button class="music-btn" id="musicBtn" aria-label="Birthday music on ya off karo">♪</button>
+  <button class="music-btn" id="musicBtn" aria-label="Halka romantic music on ya off karo">♪</button>
 </header>
 
 <div class="overlay" id="overlay"></div>
@@ -376,6 +411,35 @@ h2{font-size:clamp(38px,9vw,56px);font-weight:700}
     <div class="cta-row">
       <button class="btn btn-pink" data-go="about">Tareef shuru karo ♥</button>
       <button class="btn btn-white" data-go="cake">Cake par chalo</button>
+    </div>
+
+    <div class="love-zone">
+      <h3>Humara <span class="script" style="color:#c2437b;font-size:1.3em">Pyaar</span></h3>
+      <p>Naap kar dekh lo, gin kar dekh lo — jawab har baar wahi milega</p>
+      <div class="love-grid">
+        <article class="love-card">
+          <span class="script" style="color:#c2437b">Love Meter</span>
+          <div class="love-names">Manish <span class="heart">♥</span> Nikita</div>
+          <div class="love-track" role="img" aria-label="Love meter 100 percent se bhi zyada par ruka hua hai">
+            <div class="love-fill" id="loveFill"></div>
+            <span class="love-heart" id="loveHeart">♥</span>
+          </div>
+          <div class="love-pct" id="lovePct">100% se bhi zyada ♥</div>
+          <p class="love-note" id="loveNote">Meter yahin ruk gaya, Babu — isse aage ke number bane hi nahi.</p>
+          <div class="love-actions">
+            <button class="btn btn-pink" id="loveBtn">Phir se naapo ♥</button>
+          </div>
+        </article>
+        <article class="love-card">
+          <span class="script" style="color:#8b4fc4">Din Ginnewala</span>
+          <div class="day-big"><span id="dayCount">—</span> <small>din</small></div>
+          <p class="day-since">19 April 2026 se — shaadi wale din se<br>
+            <span id="dayMonths">har din tumhare saath</span></p>
+          <div class="day-clock" id="dayClock">aur abhi bhi gin raha hai…</div>
+          <p class="love-note">Ye ghadi kabhi rukegi nahi, Babu. Har second tumhare naam.</p>
+        </article>
+      </div>
+      <button class="btn btn-white music-pill" id="romanticBtn">♪&nbsp; Halka romantic music chalao</button>
     </div>
 
     <div class="gift-zone">
@@ -587,7 +651,7 @@ h2{font-size:clamp(38px,9vw,56px);font-weight:700}
     <div class="set-card">
       <div class="set-row">
         <div class="s-ico" style="background:linear-gradient(135deg,#ff8fab,#c2437b)">♪</div>
-        <div><h3>Happy Birthday Music</h3><p>Birthday wali dhun bajao ya band karo</p></div>
+        <div><h3>Romantic Music</h3><p>Halki si romantic dhun bajao ya band karo</p></div>
         <button class="switch" id="musicSwitch" aria-label="Music on off"></button>
       </div>
       <div class="set-row">
@@ -745,6 +809,65 @@ function spawnHearts(n){
 }
 setTimeout(function(){spawnHearts(10);},600);
 
+/* ---------- love meter ---------- */
+var loveFill=document.getElementById("loveFill"),loveHeart=document.getElementById("loveHeart"),
+    lovePct=document.getElementById("lovePct"),loveNote=document.getElementById("loveNote"),
+    loveRunning=false;
+function setLove(pct){
+  loveFill.style.width=pct+"%";
+  loveHeart.style.left=pct+"%";
+}
+function runLove(){
+  if(loveRunning)return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
+    setLove(100);lovePct.textContent="100% se bhi zyada ♥";return;
+  }
+  loveRunning=true;
+  loveNote.textContent="Naap raha hai…";
+  var start=null,dur=1900;
+  function frame(ts){
+    if(!start)start=ts;
+    var t=Math.min((ts-start)/dur,1);
+    var eased=1-Math.pow(1-t,3);
+    var pct=Math.round(eased*100);
+    setLove(pct);
+    lovePct.textContent=pct+"%";
+    if(t<1){requestAnimationFrame(frame);return;}
+    loveRunning=false;
+    setLove(100);
+    lovePct.textContent="100% se bhi zyada ♥";
+    loveNote.textContent="Meter yahin ruk gaya, Babu — isse aage ke number bane hi nahi.";
+    burst(70,innerHeight*.35);spawnHearts(12);
+  }
+  requestAnimationFrame(frame);
+}
+document.getElementById("loveBtn").addEventListener("click",runLove);
+
+/* ---------- day counter (shaadi: 19 April 2026) ---------- */
+var WEDDING=new Date(2026,3,19,0,0,0);
+var dayCountEl=document.getElementById("dayCount"),
+    dayMonthsEl=document.getElementById("dayMonths"),
+    dayClockEl=document.getElementById("dayClock");
+function pad2(n){return (n<10?"0":"")+n;}
+function updateDays(){
+  var now=new Date(),diff=now-WEDDING;
+  if(diff<0)diff=0;
+  var days=Math.floor(diff/86400000);
+  var rem=diff-days*86400000;
+  var hh=Math.floor(rem/3600000),mm=Math.floor(rem%3600000/60000),ss=Math.floor(rem%60000/1000);
+  dayCountEl.textContent=days.toLocaleString("en-IN");
+  var months=(now.getFullYear()-WEDDING.getFullYear())*12+(now.getMonth()-WEDDING.getMonth());
+  var anchor=new Date(WEDDING);anchor.setMonth(anchor.getMonth()+months);
+  if(anchor>now){months--;anchor=new Date(WEDDING);anchor.setMonth(anchor.getMonth()+months);}
+  var remDays=Math.floor((now-anchor)/86400000);
+  dayMonthsEl.textContent=months>0
+    ? "matlab "+months+" mahine "+remDays+" din tumhare saath"
+    : "har din tumhare saath";
+  dayClockEl.textContent="♥ "+pad2(hh)+" ghante "+pad2(mm)+" minute "+pad2(ss)+" second aur";
+}
+updateDays();
+setInterval(updateDays,1000);
+
 /* ---------- gift ---------- */
 var gift=document.getElementById("gift"),giftMsg=document.getElementById("giftMsg"),giftOpen=false;
 gift.addEventListener("click",function(){
@@ -875,54 +998,83 @@ function openLetter(){
 env.addEventListener("click",openLetter);
 env.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter();}});
 
-/* ---------- music (synthesized Happy Birthday) ---------- */
-var audioCtx=null,musicTimers=[],musicOn=false;
-var NOTES={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-var MELODY=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",1.75],["REST",.25],
- ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",1.75],["REST",.25],
- ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",1.75],["REST",.25],
- ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2],["REST",1]];
-function playNote(freq,when,dur){
+/* ---------- music (halki romantic dhun, synthesized) ---------- */
+var audioCtx=null,musicTimers=[],musicOn=false,masterGain=null;
+function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
+/* C - Am - F - G : soft arpeggio, pad aur halki melody */
+var CHORDS=[
+ {bass:48,tones:[60,64,67,72],melody:[[76,0,3],[74,4,2],[72,6,2]]},
+ {bass:45,tones:[57,60,64,69],melody:[[72,0,3],[71,4,2],[69,6,2]]},
+ {bass:41,tones:[53,57,60,65],melody:[[69,0,3],[67,4,2],[65,6,2]]},
+ {bass:43,tones:[55,59,62,67],melody:[[71,0,3],[74,4,2],[72,6,2]]}
+];
+var ARP=[0,1,2,3,2,1,2,3],STEP=.55;
+function playTone(bus,midi,when,dur,vol,type){
   var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type="triangle";o.frequency.value=freq;
+  o.type=type||"sine";o.frequency.value=midiFreq(midi);
   g.gain.setValueAtTime(0,when);
-  g.gain.linearRampToValueAtTime(.22,when+.03);
-  g.gain.exponentialRampToValueAtTime(.001,when+dur);
-  o.connect(g);g.connect(audioCtx.destination);
+  g.gain.linearRampToValueAtTime(vol,when+.04);
+  g.gain.exponentialRampToValueAtTime(.0008,when+dur);
+  o.connect(g);g.connect(bus);
   o.start(when);o.stop(when+dur+.05);
-  var o2=audioCtx.createOscillator(),g2=audioCtx.createGain();
-  o2.type="sine";o2.frequency.value=freq*2;
-  g2.gain.setValueAtTime(0,when);
-  g2.gain.linearRampToValueAtTime(.05,when+.03);
-  g2.gain.exponentialRampToValueAtTime(.001,when+dur*.8);
-  o2.connect(g2);g2.connect(audioCtx.destination);
-  o2.start(when);o2.stop(when+dur);
 }
-function playMelody(){
-  if(!musicOn)return;
-  var beat=.42,t=audioCtx.currentTime+.08,total=0;
-  MELODY.forEach(function(n){
-    if(n[0]!=="REST")playNote(NOTES[n[0]],t+total*beat,n[1]*beat*1.05);
-    total+=n[1];
+function scheduleLoop(bus){
+  if(!musicOn||bus!==masterGain)return;
+  var t0=audioCtx.currentTime+.1,chordDur=STEP*8;
+  CHORDS.forEach(function(ch,ci){
+    var ct=t0+ci*chordDur;
+    /* naram pad */
+    ch.tones.forEach(function(m){playTone(bus,m,ct,chordDur*1.05,.028,"sine");});
+    /* bass */
+    playTone(bus,ch.bass,ct,chordDur*.55,.11,"sine");
+    playTone(bus,ch.bass+7,ct+STEP*4,chordDur*.45,.07,"sine");
+    /* piano-jaisa arpeggio */
+    ARP.forEach(function(idx,si){
+      playTone(bus,ch.tones[idx]+12,ct+si*STEP,STEP*2.6,.045,"triangle");
+    });
+    /* halki melody upar */
+    ch.melody.forEach(function(n){
+      playTone(bus,n[0],ct+n[1]*STEP,n[2]*STEP*1.15,.085,"triangle");
+      playTone(bus,n[0]+12,ct+n[1]*STEP,n[2]*STEP,.018,"sine");
+    });
   });
-  musicTimers.push(setTimeout(playMelody,total*beat*1000+400));
+  musicTimers.push(setTimeout(function(){scheduleLoop(bus);},chordDur*CHORDS.length*1000));
 }
-var musicBtn=document.getElementById("musicBtn"),musicSwitch=document.getElementById("musicSwitch");
+var musicBtn=document.getElementById("musicBtn"),musicSwitch=document.getElementById("musicSwitch"),
+    romanticBtn=document.getElementById("romanticBtn");
 function setMusic(on){
   musicOn=on;settings.music=on;
   musicBtn.classList.toggle("playing",on);
   musicSwitch.classList.toggle("on",on);
+  romanticBtn.innerHTML=on?"❚❚&nbsp; Music band karo":"♪&nbsp; Halka romantic music chalao";
   if(on){
     if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==="suspended")audioCtx.resume();
-    playMelody();spawnHearts(8);
+    masterGain=audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0,audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(.9,audioCtx.currentTime+.8);
+    masterGain.connect(audioCtx.destination);
+    /* halki goonj (echo) romantic feel ke liye */
+    var delay=audioCtx.createDelay(1);delay.delayTime.value=.38;
+    var fb=audioCtx.createGain();fb.gain.value=.24;
+    var wet=audioCtx.createGain();wet.gain.value=.16;
+    masterGain.connect(delay);delay.connect(fb);fb.connect(delay);
+    delay.connect(wet);wet.connect(audioCtx.destination);
+    scheduleLoop(masterGain);spawnHearts(8);
   }else{
     musicTimers.forEach(clearTimeout);musicTimers=[];
-    if(audioCtx)audioCtx.suspend();
+    if(masterGain&&audioCtx){
+      var old=masterGain;masterGain=null;
+      old.gain.cancelScheduledValues(audioCtx.currentTime);
+      old.gain.setValueAtTime(old.gain.value,audioCtx.currentTime);
+      old.gain.linearRampToValueAtTime(0,audioCtx.currentTime+.45);
+      setTimeout(function(){try{old.disconnect();}catch(e){}},600);
+    }
   }
 }
 musicBtn.addEventListener("click",function(){setMusic(!musicOn);});
 musicSwitch.addEventListener("click",function(){setMusic(!musicOn);});
+romanticBtn.addEventListener("click",function(){setMusic(!musicOn);});
 
 /* ---------- settings switches ---------- */
 var confettiSwitch=document.getElementById("confettiSwitch");
